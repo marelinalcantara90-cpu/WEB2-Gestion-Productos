@@ -1,33 +1,49 @@
-# Sistema Web de Gestión de Productos
+# Gestión de Productos
 
-## Descripción
-Sistema web desarrollado para administrar productos,
-permitiendo registrar, consultar, editar y eliminar
-productos mediante una interfaz sencilla.
+Aplicación web para administrar productos con Node.js, Express, EJS y SQLite.
 
-## Tecnologías utilizadas
-- Node.js
-- Express
-- JavaScript
-- SQLite
-- EJS
-- HTML
-- CSS
+## Requisitos e inicio
 
-## Instalación
+- Node.js 22.13 o superior y npm.
+- Ejecuta los comandos desde la carpeta del proyecto que contiene `package.json`.
 
-1. Clonar el repositorio.
-2. Instalar las dependencias:
-
+```powershell
 npm install
+Copy-Item .env.example .env
+npm start
+```
 
-3. Ejecutar la aplicación:
+Abre <http://localhost:3000>. En una instalación nueva, el administrador se crea al iniciar:
 
-node app.js
+- Usuario: `admin`
+- Contraseña: `Demo2026*`
 
-4. Abrir en el navegador:
+Configura `ADMIN_USER` y `ADMIN_PASS` en `.env` **antes del primer inicio** para usar otras credenciales. Cambiar esas variables después no cambia la contraseña de una cuenta ya creada. Las contraseñas se guardan con `scrypt`.
 
-http://localhost:3000
+## Base de datos y migraciones
 
-## Autor
-Marelin Alcántara
+Por defecto la aplicación crea `datos/productos.db` junto al código. `DB_PATH` permite elegir otra ruta; las rutas relativas se resuelven desde la carpeta del proyecto. El programa crea la carpeta cuando hace falta.
+
+El esquema se versiona con `PRAGMA user_version`. Al iniciar se crean las tablas y se agregan columnas faltantes de forma aditiva, conservando los registros existentes. Las modificaciones futuras del esquema deben añadirse como una nueva migración en `db-sqlite.js`; editar un `CREATE TABLE IF NOT EXISTS` por sí solo no cambia una tabla que ya existe.
+
+Las sesiones también se guardan en SQLite y sobreviven reinicios del servidor. Las tablas de sesiones y sus vencimientos se limpian durante el uso.
+
+## Configuración
+
+Copia `.env.example` a `.env` y configura:
+
+- `PORT`: puerto HTTP (por defecto `3000`).
+- `SESSION_SECRET`: secreto largo y aleatorio; obligatorio cuando `NODE_ENV=production`.
+- `ADMIN_USER` y `ADMIN_PASS`: administrador que se crea si aún no existe.
+- `DB_PATH`: ruta opcional al archivo SQLite.
+
+No subas `.env` ni la base de datos a Git. En Render u otro alojamiento, el disco local puede ser efímero; configura un disco persistente y asigna su ruta a `DB_PATH` si necesitas conservar los datos entre despliegues.
+
+## Funciones
+
+- Inicio y cierre de sesión con rutas privadas.
+- Panel con estadísticas y productos recientes.
+- Listado, búsqueda, registro, edición y eliminación.
+- Validación en el servidor y consultas SQL parametrizadas.
+
+El repositorio Git de esta entrega está dentro de `WEB2-Gestion-Productos`. Esa carpeta contiene una copia alineada de la aplicación para que también se pueda ejecutar o desplegar desde allí. Cada copia usa su propia carpeta `datos` si no se configura `DB_PATH`.

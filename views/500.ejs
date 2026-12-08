@@ -1,0 +1,3 @@
+<%- include('../views/partials-header', { titulo: 'Error del servidor' }) %>
+<main class="simple-error"><div class="error-number">500</div><h1>Ocurrió un problema</h1><p>No fue posible procesar la solicitud. Inténtalo nuevamente.</p><a class="btn primary" href="<%= usuario ? '/dashboard' : '/login' %>">Volver</a></main>
+</body></html>

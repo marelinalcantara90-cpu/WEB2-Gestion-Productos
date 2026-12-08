@@ -1,102 +1,18 @@
-
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><%= producto ? 'Editar' : 'Registrar' %> producto</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            margin: 0;
-            padding: 30px 15px;
-        }
-
-        .formulario {
-            background: white;
-            max-width: 550px;
-            margin: 30px auto;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 3px 15px #0001;
-        }
-
-        label {
-            display: block;
-            margin-top: 18px;
-        }
-
-        input, textarea {
-            width: 100%;
-            padding: 12px;
-            margin-top: 7px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-        }
-
-        button, .volver {
-            display: inline-block;
-            margin-top: 22px;
-            padding: 12px 18px;
-            border: none;
-            border-radius: 6px;
-            background: #2563eb;
-            color: white;
-            cursor: pointer;
-            text-decoration: none;
-        }
-
-        .volver { background: #64748b; }
-
-        .error {
-            color: #dc2626;
-        }
-    </style>
-</head>
-
-<body>
-
-<div class="formulario">
-
-    <h1><%= producto ? 'Editar producto' : 'Registrar producto' %></h1>
-
-    <% if (error) { %>
-        <p class="error"><%= error %></p>
-    <% } %>
-
-    <form action="<%= producto ? '/productos/editar/' + producto.id : '/productos/nuevo' %>"
-          method="POST">
-
-        <label>Nombre del producto</label>
-        <input type="text" name="nombre"
-               value="<%= producto ? producto.nombre : '' %>"
-               maxlength="100" required>
-
-        <label>Descripción</label>
-        <textarea name="descripcion" rows="3"
-                  maxlength="500"><%= producto ? (producto.descripcion || '') : '' %></textarea>
-
-        <label>Precio (RD$)</label>
-        <input type="number" name="precio"
-               value="<%= producto ? producto.precio : '' %>"
-               min="0.01" step="0.01" required>
-
-        <label>Existencia</label>
-        <input type="number" name="existencia"
-               value="<%= producto ? producto.existencia : '' %>"
-               min="0" step="1" required>
-
-        <button type="submit">
-            <%= producto ? 'Guardar cambios' : 'Registrar producto' %>
-        </button>
-
-        <a href="/productos" class="volver">Cancelar</a>
-
+<%- include('../views/partials-header', { titulo }) %>
+<%- include('../views/partials-nav', { usuario, activo: producto ? 'productos' : 'nuevo' }) %>
+<main class="main">
+  <header class="topbar"><div><p class="eyebrow">INVENTARIO</p><h1><%= titulo %></h1><p class="muted">Completa los datos del producto.</p></div><a class="btn secondary" href="/productos">← Volver al listado</a></header>
+  <section class="panel form-panel">
+    <% if (error) { %><div class="alert error"><%= error %></div><% } %>
+    <form action="<%= accion %>" method="POST" class="product-form">
+      <div class="field full-field"><label for="nombre">Nombre del producto *</label><input id="nombre" name="nombre" type="text" maxlength="100" value="<%= producto ? producto.nombre : '' %>" placeholder="Ej. Arroz selecto" required></div>
+      <div class="field full-field"><label for="descripcion">Descripción</label><textarea id="descripcion" name="descripcion" rows="4" maxlength="500" placeholder="Descripción breve del producto"><%= producto ? producto.descripcion : '' %></textarea></div>
+      <div class="field"><label for="precio">Precio (RD$) *</label><input id="precio" name="precio" type="number" min="0.01" step="0.01" value="<%= producto ? producto.precio : '' %>" placeholder="0.00" required></div>
+      <div class="field"><label for="existencia">Existencia *</label><input id="existencia" name="existencia" type="number" min="0" step="1" value="<%= producto ? producto.existencia : '0' %>" placeholder="0" required></div>
+      <div class="form-actions full-field"><a class="btn secondary" href="/productos">Cancelar</a><button class="btn primary" type="submit"><%= producto ? 'Guardar cambios' : 'Registrar producto' %></button></div>
     </form>
-
-</div>
-
+    <p class="form-note">Los campos marcados con * son obligatorios.</p>
+  </section>
+</main>
 </body>
 </html>

@@ -1,0 +1,12 @@
+<aside class="sidebar">
+  <a class="brand" href="/dashboard"><span class="brand-icon">▦</span><span>Gestión<br>de Productos</span></a>
+  <nav class="nav">
+    <a href="/dashboard" class="<%= activo === 'dashboard' ? 'active' : '' %>">▣ <span>Resumen</span></a>
+    <a href="/productos" class="<%= activo === 'productos' ? 'active' : '' %>">▤ <span>Productos</span></a>
+    <a href="/productos/nuevo" class="<%= activo === 'nuevo' ? 'active' : '' %>">＋ <span>Agregar producto</span></a>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="user-mini"><span class="avatar"><%= (usuario || 'A').charAt(0).toUpperCase() %></span><span><strong><%= usuario %></strong><small>Administrador</small></span></div>
+    <form action="/logout" method="POST"><button class="logout-link" type="submit">↪ Cerrar sesión</button></form>
+  </div>
+</aside>
