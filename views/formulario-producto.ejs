@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= producto ? 'Editar' : 'Registrar' %> producto</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .formulario {
+            background: white;
+            max-width: 550px;
+            margin: 30px auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #0001;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        button, .volver {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .volver { background: #64748b; }
+
+        .error {
+            color: #dc2626;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="formulario">
+
+    <h1><%= producto ? 'Editar producto' : 'Registrar producto' %></h1>
+
+    <% if (error) { %>
+        <p class="error"><%= error %></p>
+    <% } %>
+
+    <form action="<%= producto ? '/productos/editar/' + producto.id : '/productos/nuevo' %>"
+          method="POST">
+
+        <label>Nombre del producto</label>
+        <input type="text" name="nombre"
+               value="<%= producto ? producto.nombre : '' %>"
+               maxlength="100" required>
+
+        <label>Descripción</label>
+        <textarea name="descripcion" rows="3"
+                  maxlength="500"><%= producto ? (producto.descripcion || '') : '' %></textarea>
+
+        <label>Precio (RD$)</label>
+        <input type="number" name="precio"
+               value="<%= producto ? producto.precio : '' %>"
+               min="0.01" step="0.01" required>
+
+        <label>Existencia</label>
+        <input type="number" name="existencia"
+               value="<%= producto ? producto.existencia : '' %>"
+               min="0" step="1" required>
+
+        <button type="submit">
+            <%= producto ? 'Guardar cambios' : 'Registrar producto' %>
+        </button>
+
+        <a href="/productos" class="volver">Cancelar</a>
+
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos | Gestión de Productos</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .header a {
+            text-decoration: none;
+            color: white;
+            background: #172554;
+            padding: 12px 18px;
+            border-radius: 7px;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #475569;
+        }
+
+        .btn {
+            padding: 9px 13px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin: 3px;
+        }
+
+        .editar { background: #2563eb; }
+        .eliminar { background: #dc2626; }
+
+        .mensaje {
+            padding: 12px;
+            background: #dcfce7;
+            color: #166534;
+            border-radius: 6px;
+        }
+
+        .vacio {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+
+        @media(max-width: 700px) {
+            .panel { overflow-x: auto; }
+        }
+
+@media(max-width: 700px) {
+    .panel { overflow-x: auto; }
+}
+
+/* ESTILOS DE BÚSQUEDA */
+.busqueda {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.busqueda input {
+    flex: 1;
+    min-width: 220px;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.busqueda button,
+.busqueda a {
+    margin: 0;
+}
+
+    </style>
+    
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>Gestión de productos</h1>
+            <p>Administra los productos registrados en el sistema.</p>
+        </div>
+
+        <a href="/dashboard">Volver al dashboard</a>
+    </div>
+
+    <section class="panel">
+
+        <h2>Listado de productos</h2>
+
+        <a href="/productos/nuevo" class="btn editar">
+            + Registrar producto
+        </a>
+
+<form action="/productos" method="GET" class="busqueda">
+
+    <input
+        type="text"
+        name="busqueda"
+        placeholder="Buscar por nombre o descripción..."
+        value="<%= busqueda %>"
+    >
+
+    <button type="submit" class="btn editar">
+        Buscar
+    </button>
+
+    <a href="/productos" class="btn eliminar">
+        Limpiar
+    </a>
+
+</form>
+
+
+        <% if (mensaje) { %>
+            <p class="mensaje"><%= mensaje %></p>
+        <% } %>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Precio</th>
+                    <th>Existencia</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <% if (productos.length === 0) { %>
+                    <tr>
+                        <td colspan="6" class="vacio">
+                            No hay productos registrados.
+                        </td>
+                    </tr>
+                <% } else { %>
+
+                    <% productos.forEach(producto => { %>
+                        <tr>
+                            <td><%= producto.id %></td>
+                            <td><%= producto.nombre %></td>
+                            <td><%= producto.descripcion || '-' %></td>
+                            <td>RD$ <%= Number(producto.precio).toFixed(2) %></td>
+                            <td><%= producto.existencia %></td>
+                            <td>
+                                <a href="/productos/editar/<%= producto.id %>"
+                                   class="btn editar">Editar</a>
+
+                                <form action="/productos/eliminar/<%= producto.id %>"
+                                      method="POST"
+                                      style="display:inline"
+                                      onsubmit="return confirm('¿Deseas eliminar este producto?')">
+
+                                    <button type="submit"
+                                            class="btn eliminar">
+                                        Eliminar
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }) %>
+
+                <% } %>
+            </tbody>
+        </table>
+
+    </section>
+
+</div>
+
+</body>
+</html>
