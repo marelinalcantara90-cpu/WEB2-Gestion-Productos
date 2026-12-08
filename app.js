@@ -271,10 +271,14 @@ async function iniciar() {
   const clave = process.env.ADMIN_PASS || "Demo2026*";
   if (!usuario || !clave) throw new Error("ADMIN_USER y ADMIN_PASS no pueden estar vacíos.");
 
+  const hash = await crearHash(clave);
   const existe = db.prepare("SELECT id FROM usuarios WHERE usuario = ?").get(usuario);
-  if (!existe) {
+  if (existe) {
+    db.prepare("UPDATE usuarios SET clave = ? WHERE id = ?").run(hash, existe.id);
+    console.log(`Credenciales de administrador sincronizadas: ${usuario}`);
+  } else {
     db.prepare("INSERT INTO usuarios (usuario, clave) VALUES (?, ?)")
-      .run(usuario, await crearHash(clave));
+      .run(usuario, hash);
     console.log(`Administrador inicial creado: ${usuario}`);
   }
 

@@ -18,7 +18,7 @@ Abre <http://localhost:3000>. En una instalación nueva, el administrador se cre
 - Usuario: `admin`
 - Contraseña: `Demo2026*`
 
-Configura `ADMIN_USER` y `ADMIN_PASS` en `.env` **antes del primer inicio** para usar otras credenciales. Cambiar esas variables después no cambia la contraseña de una cuenta ya creada. Las contraseñas se guardan con `scrypt`.
+Configura `ADMIN_USER` y `ADMIN_PASS` en `.env` o en las variables del alojamiento. En cada inicio, la app sincroniza esas credenciales con la cuenta configurada y conserva los productos. Las claves se guardan con `scrypt`.
 
 ## Base de datos y migraciones
 
@@ -34,7 +34,7 @@ Copia `.env.example` a `.env` y configura:
 
 - `PORT`: puerto HTTP (por defecto `3000`).
 - `SESSION_SECRET`: secreto largo y aleatorio; obligatorio cuando `NODE_ENV=production`.
-- `ADMIN_USER` y `ADMIN_PASS`: administrador que se crea si aún no existe.
+- `ADMIN_USER` y `ADMIN_PASS`: credenciales del administrador; se sincronizan en cada inicio.
 - `DB_PATH`: ruta opcional al archivo SQLite.
 
 No subas `.env` ni la base de datos a Git. En Render u otro alojamiento, el disco local puede ser efímero; configura un disco persistente y asigna su ruta a `DB_PATH` si necesitas conservar los datos entre despliegues.
