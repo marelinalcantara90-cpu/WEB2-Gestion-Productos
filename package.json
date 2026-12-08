@@ -1,12 +1,19 @@
+
 {
   "name": "web2-gestion-productos",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Sistema web de gestión de productos desarrollado con Node.js, Express y SQLite",
+  "main": "app.js",
   "scripts": {
+    "start": "node app.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
+  "keywords": [
+    "nodejs",
+    "express",
+    "sqlite",
+    "gestion-productos"
+  ],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
